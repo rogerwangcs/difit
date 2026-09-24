@@ -3,13 +3,9 @@ import React from 'react';
 import { type DiffLine, type ExpandedLine } from '../../types/diff';
 import { type DiffSegment } from '../utils/wordLevelDiff';
 
-import {
-  getUnifiedNewLineNumberClass,
-  getUnifiedOldLineNumberClass,
-} from '../utils/diffLineStyles';
-
 import { CommentButton } from './CommentButton';
 import { DiffCodeLine } from './DiffCodeLine';
+import { isExpandedDiffLine, LineNumberCell } from './LineNumberCell';
 import { OpenInEditorButton } from './OpenInEditorButton';
 interface DiffLineRowProps {
   line: DiffLine | ExpandedLine;
@@ -32,7 +28,7 @@ interface DiffLineRowProps {
 const getLineClass = (line: DiffLine | ExpandedLine) => {
   // Expanded lines have a subtle different background
   if ('isExpanded' in line && line.isExpanded) {
-    return 'bg-github-bg-tertiary/80';
+    return 'bg-[#151b23]';
   }
   switch (line.type) {
     case 'add':
@@ -40,7 +36,7 @@ const getLineClass = (line: DiffLine | ExpandedLine) => {
     case 'delete':
       return 'bg-diff-deletion-bg';
     default:
-      return 'bg-transparent';
+      return 'bg-diff-code';
   }
 };
 
@@ -77,16 +73,27 @@ export const DiffLineRow: React.FC<DiffLineRowProps> = React.memo(
         onMouseMove={onMouseMove}
         onClick={onClick}
       >
-        <td className={getUnifiedOldLineNumberClass(line)}>{line.oldLineNumber || ''}</td>
-        <td className={getUnifiedNewLineNumberClass(line)}>
-          <span>{line.newLineNumber || ''}</span>
+        <LineNumberCell
+          value={line.oldLineNumber}
+          lineType={line.type}
+          side="old"
+          isExpanded={isExpandedDiffLine(line)}
+        />
+        <LineNumberCell
+          value={line.newLineNumber}
+          lineType={line.type}
+          side="new"
+          isExpanded={isExpandedDiffLine(line)}
+          showGutterDivider
+          cellClassName="overflow-visible"
+        >
           {showLineActions && (
             <>
               {onOpenInEditor && <OpenInEditorButton onClick={onOpenInEditor} />}
               <CommentButton onMouseDown={onCommentButtonMouseDown} />
             </>
           )}
-        </td>
+        </LineNumberCell>
         <td className="p-0 w-full relative align-top">
           <DiffCodeLine
             line={line}

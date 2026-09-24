@@ -19,6 +19,7 @@ import {
 
 import { CommentForm } from './CommentForm';
 import { CommentThreadCard } from './CommentThreadCard';
+import { UnifiedDiffColGroup } from './DiffTableColGroup';
 import { DiffLineRow } from './DiffLineRow';
 import { SideBySideDiffChunk } from './SideBySideDiffChunk';
 
@@ -411,8 +412,9 @@ export const DiffChunk = memo(function DiffChunk({
   }
 
   return (
-    <div className="bg-github-bg-primary">
+    <div className="bg-diff-code">
       <table className="w-full table-fixed border-collapse font-mono text-sm leading-5">
+        <UnifiedDiffColGroup />
         <tbody>
           {chunk.lines.map((line, index) => {
             const currentLineNumber = line.newLineNumber || line.oldLineNumber || 0;

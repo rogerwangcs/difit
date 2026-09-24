@@ -62,7 +62,7 @@ describe('appearanceTheme', () => {
       '#0f1117',
     );
     expect(document.documentElement.style.getPropertyValue('--color-diff-addition-bg')).toBe(
-      '#23863633',
+      '#2ea04326',
     );
     expect(document.documentElement.style.getPropertyValue('--color-code-primary')).toBe('#e6edf3');
   });

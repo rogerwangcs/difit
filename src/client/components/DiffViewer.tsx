@@ -330,7 +330,7 @@ export const DiffViewer = memo(function DiffViewer({
     reloadKey: diffVersion,
   });
 
-  const lineNumberWidth = '4em';
+  const lineNumberWidth = '44px';
   const ViewerComponent = viewer.Component;
   const viewerProps: DiffViewerBodyProps = {
     file,
@@ -377,7 +377,7 @@ export const DiffViewer = memo(function DiffViewer({
 
       {!isCollapsed && (
         <FileLevelTokensProvider value={fileLevelTokens}>
-          <div className="overflow-x-auto bg-github-bg-primary">
+          <div className="overflow-x-auto bg-diff-code">
             <ViewerComponent {...viewerProps} />
           </div>
         </FileLevelTokensProvider>

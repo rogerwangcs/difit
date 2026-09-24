@@ -27,11 +27,11 @@ const getLinePrefix = (type: DiffLine['type']) => {
 const getPrefixClass = (type: DiffLine['type']) => {
   switch (type) {
     case 'add':
-      return 'text-code-accent bg-diff-addition-num-bg';
+      return 'text-code-accent bg-diff-addition-bg';
     case 'delete':
-      return 'text-code-danger bg-diff-deletion-num-bg';
+      return 'text-code-danger bg-diff-deletion-bg';
     default:
-      return 'text-code-line-number bg-github-bg-secondary';
+      return 'text-code-line-number bg-diff-code';
   }
 };
 

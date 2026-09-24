@@ -15,7 +15,8 @@ import {
   type WordLevelDiffResult,
 } from '../utils/wordLevelDiff';
 import { useFileLevelTokensLookup } from '../contexts/FileLevelTokensContext';
-import { getSideBySideLineNumberClass } from '../utils/diffLineStyles';
+import { SideBySideDiffColGroup } from './DiffTableColGroup';
+import { LineNumberCell } from './LineNumberCell';
 
 import { CommentButton } from './CommentButton';
 import { CommentForm } from './CommentForm';
@@ -83,7 +84,7 @@ const isExpandedLine = (line: DiffLine | undefined): boolean => {
 // Utility function to get split line class (#10)
 const getSideBySideLineClass = (line: DiffLine | undefined, isExpanded: boolean): string => {
   if (isExpanded) {
-    return 'bg-github-bg-tertiary/80';
+    return 'bg-[#151b23]';
   }
   if (line?.type === 'delete') {
     return 'bg-diff-deletion-bg';
@@ -92,9 +93,9 @@ const getSideBySideLineClass = (line: DiffLine | undefined, isExpanded: boolean)
     return 'bg-diff-addition-bg';
   }
   if (line?.type === 'normal') {
-    return 'bg-transparent';
+    return 'bg-diff-code';
   }
-  return 'bg-github-bg-secondary';
+  return 'bg-diff-code';
 };
 
 const getClickedLineTarget = (
@@ -508,8 +509,9 @@ export function SideBySideDiffChunk({
   );
 
   return (
-    <div className="bg-github-bg-primary overflow-hidden">
+    <div className="bg-diff-code overflow-hidden">
       <table className="w-full table-fixed border-collapse font-mono text-sm leading-5">
+        <SideBySideDiffColGroup />
         <tbody>
           {sideBySideLines.map((sideLine, index) => {
             const oldThreads = sideLine.oldLineNumber
@@ -656,11 +658,15 @@ export function SideBySideDiffChunk({
                   onMouseLeave={() => setHoveredLine(null)}
                 >
                   {/* Old side */}
-                  <td
+                  <LineNumberCell
                     id={oldLineNavId}
-                    className={`${getSideBySideLineNumberClass(sideLine.oldLine, 'old', isExpandedLine(sideLine.oldLine))} ${highlightOldCell ? cellHighlightClass : ''}`}
+                    value={sideLine.oldLineNumber}
+                    lineType={sideLine.oldLine?.type ?? 'normal'}
+                    side="old"
+                    isExpanded={isExpandedLine(sideLine.oldLine)}
+                    showGutterDivider
+                    cellClassName={`overflow-visible ${highlightOldCell ? cellHighlightClass : ''}`}
                   >
-                    <span>{sideLine.oldLineNumber || ''}</span>
                     {hoveredLine?.side === 'old' &&
                       hoveredLine?.lineNumber === sideLine.oldLineNumber && (
                         <>
@@ -690,7 +696,7 @@ export function SideBySideDiffChunk({
                           />
                         </>
                       )}
-                  </td>
+                  </LineNumberCell>
                   <td
                     className={`w-1/2 p-0 align-top border-r border-github-border relative ${getSideBySideLineClass(sideLine.oldLine, isExpandedLine(sideLine.oldLine))} ${getSelectedLineStyle('old', sideLine)} ${highlightOldCell ? cellHighlightClass : ''}`}
                   >
@@ -718,11 +724,15 @@ export function SideBySideDiffChunk({
                   </td>
 
                   {/* New side */}
-                  <td
+                  <LineNumberCell
                     id={newLineNavId}
-                    className={`${getSideBySideLineNumberClass(sideLine.newLine, 'new', isExpandedLine(sideLine.newLine))} ${highlightNewCell ? cellHighlightClass : ''}`}
+                    value={sideLine.newLineNumber}
+                    lineType={sideLine.newLine?.type ?? 'normal'}
+                    side="new"
+                    isExpanded={isExpandedLine(sideLine.newLine)}
+                    showGutterDivider
+                    cellClassName={`overflow-visible ${highlightNewCell ? cellHighlightClass : ''}`}
                   >
-                    <span>{sideLine.newLineNumber || ''}</span>
                     {hoveredLine?.side === 'new' &&
                       hoveredLine?.lineNumber === sideLine.newLineNumber && (
                         <>
@@ -749,7 +759,7 @@ export function SideBySideDiffChunk({
                           />
                         </>
                       )}
-                  </td>
+                  </LineNumberCell>
                   <td
                     className={`w-1/2 p-0 align-top relative ${getSideBySideLineClass(sideLine.newLine, isExpandedLine(sideLine.newLine))} ${getSelectedLineStyle('new', sideLine)} ${highlightNewCell ? cellHighlightClass : ''}`}
                   >
