@@ -212,6 +212,7 @@ function App() {
     sessions: reviewdSessions,
     threadCount: reviewdThreadCount,
     submitting: reviewdSubmitting,
+    submitError: reviewdSubmitError,
     submitFeedback,
     switchSession: switchReviewdSession,
   } = useReviewdSession({
@@ -1330,6 +1331,7 @@ function App() {
                   sessions={reviewdSessions}
                   threadCount={reviewdThreadCount}
                   submitting={reviewdSubmitting}
+                  submitError={reviewdSubmitError}
                   onSubmit={() => void submitFeedback()}
                   onSwitchSession={switchReviewdSession}
                 />

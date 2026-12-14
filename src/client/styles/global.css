@@ -52,6 +52,15 @@
   --app-font-size: 14px;
   --app-font-family:
     -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --diff-code-line-height: 24px;
+}
+
+.diff-viewer-code {
+  line-height: var(--diff-code-line-height);
+}
+
+.diff-code-line-host {
+  min-height: var(--diff-code-line-height);
 }
 
 .file-tree-level-guide {
@@ -152,7 +161,7 @@
   padding: 0.375rem 0.75rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.875rem;
-  line-height: 1.25rem;
+  line-height: var(--diff-code-line-height);
   color: var(--color-diff-hunk-fg);
   user-select: none;
 }

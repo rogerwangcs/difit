@@ -801,7 +801,7 @@ const NotebookCodeDiff = ({
         {lines.map((line, index) => (
           <div
             key={`notebook-code-line-${index}`}
-            className={`flex items-start min-h-[16px] ${getCodeLineClass(line.type)}`}
+            className={`diff-code-line-host flex items-start ${getCodeLineClass(line.type)}`}
           >
             <span
               className={`w-5 text-center flex-shrink-0 select-none ${getCodeLinePrefixClass(

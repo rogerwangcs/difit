@@ -1,17 +1,17 @@
 interface ReviewdSubmitButtonProps {
   threadCount: number;
-  listening: boolean;
+  feedbackReady: boolean;
   submitting: boolean;
   onSubmit: () => void;
 }
 
 export function ReviewdSubmitButton({
   threadCount,
-  listening,
+  feedbackReady,
   submitting,
   onSubmit,
 }: ReviewdSubmitButtonProps) {
-  const disabled = !listening || threadCount < 1 || submitting;
+  const disabled = !feedbackReady || threadCount < 1 || submitting;
   const label = submitting ? 'Submitting…' : `Submit feedback (${threadCount})`;
 
   return (
@@ -38,7 +38,9 @@ export function ReviewdSubmitButton({
         e.currentTarget.style.borderColor = 'var(--color-yellow-btn-border)';
       }}
       title={
-        listening ? 'Send comments to the waiting agent' : 'Waiting for agent review-loop listen'
+        feedbackReady
+          ? 'Send comments to the agent (review-loop watch or listen)'
+          : 'Review session not ready for submit'
       }
     >
       {label}

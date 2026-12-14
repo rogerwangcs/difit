@@ -413,7 +413,7 @@ export const DiffChunk = memo(function DiffChunk({
 
   return (
     <div className="bg-diff-code">
-      <table className="w-full table-fixed border-collapse font-mono text-sm leading-5">
+      <table className="diff-viewer-code w-full table-fixed border-collapse font-mono text-sm">
         <UnifiedDiffColGroup />
         <tbody>
           {chunk.lines.map((line, index) => {

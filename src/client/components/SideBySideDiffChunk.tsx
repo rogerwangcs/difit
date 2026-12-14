@@ -510,7 +510,7 @@ export function SideBySideDiffChunk({
 
   return (
     <div className="bg-diff-code overflow-hidden">
-      <table className="w-full table-fixed border-collapse font-mono text-sm leading-5">
+      <table className="diff-viewer-code w-full table-fixed border-collapse font-mono text-sm">
         <SideBySideDiffColGroup />
         <tbody>
           {sideBySideLines.map((sideLine, index) => {
@@ -701,7 +701,7 @@ export function SideBySideDiffChunk({
                     className={`w-1/2 p-0 align-top border-r border-github-border relative ${getSideBySideLineClass(sideLine.oldLine, isExpandedLine(sideLine.oldLine))} ${getSelectedLineStyle('old', sideLine)} ${highlightOldCell ? cellHighlightClass : ''}`}
                   >
                     {sideLine.oldLine && (
-                      <div className="flex items-center relative min-h-[20px] px-3">
+                      <div className="diff-code-line-host flex items-center relative px-3">
                         {sideLine.wordLevelDiff ? (
                           <WordLevelDiffHighlighter
                             segments={sideLine.wordLevelDiff.oldSegments}
@@ -764,7 +764,7 @@ export function SideBySideDiffChunk({
                     className={`w-1/2 p-0 align-top relative ${getSideBySideLineClass(sideLine.newLine, isExpandedLine(sideLine.newLine))} ${getSelectedLineStyle('new', sideLine)} ${highlightNewCell ? cellHighlightClass : ''}`}
                   >
                     {sideLine.newLine && (
-                      <div className="flex items-center relative min-h-[20px] px-3">
+                      <div className="diff-code-line-host flex items-center relative px-3">
                         {sideLine.wordLevelDiff ? (
                           <WordLevelDiffHighlighter
                             segments={sideLine.wordLevelDiff.newSegments}

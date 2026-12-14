@@ -58,7 +58,7 @@ export function DiffCodeLine({
   };
 
   return (
-    <div className="flex items-center relative min-h-[16px]">
+    <div className="diff-code-line-host flex items-center relative">
       <span
         className={`w-5 text-center flex-shrink-0 ${showPrefixBorder ? 'border-r border-github-border' : ''} ${getPrefixClass(
           line.type,

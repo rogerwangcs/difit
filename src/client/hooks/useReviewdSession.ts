@@ -10,6 +10,7 @@ export interface ReviewdSession {
   branch: string;
   state: string;
   listener_attached?: boolean;
+  feedback_ready?: boolean;
   proxy_url?: string;
   comment_count?: number;
 }
@@ -48,6 +49,7 @@ export function useReviewdSession(options: UseReviewdSessionOptions = {}) {
   const [sessions, setSessions] = useState<ReviewdSession[]>([]);
   const [threadCount, setThreadCount] = useState(0);
   const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const generationRef = useRef<number | null>(null);
 
   const clearReviewState = useCallback(() => {
@@ -107,12 +109,14 @@ export function useReviewdSession(options: UseReviewdSessionOptions = {}) {
   }, [poll, pollIntervalMs]);
 
   const submitFeedback = useCallback(async () => {
-    if (!session || !session.listener_attached || threadCount < 1 || submitting) {
+    if (!session || threadCount < 1 || submitting) {
       return;
     }
     setSubmitting(true);
+    setSubmitError(null);
     try {
       const response = await fetch('/reviewd/submit', { method: 'POST' });
+      const payload = (await response.json().catch(() => null)) as { error?: string } | null;
       if (response.ok) {
         clearReviewState();
         const updated = await fetchJson<ReviewdSession>('/reviewd/session');
@@ -121,7 +125,10 @@ export function useReviewdSession(options: UseReviewdSessionOptions = {}) {
           setSession(updated);
           document.title = buildDocumentTitle(updated);
         }
+        return;
       }
+      const message = payload?.error ?? `Submit failed (${response.status})`;
+      setSubmitError(message);
     } finally {
       setSubmitting(false);
     }
@@ -141,6 +148,7 @@ export function useReviewdSession(options: UseReviewdSessionOptions = {}) {
     threadCount,
     submitting,
     submitFeedback,
+    submitError,
     switchSession,
     stopSentinel: STOP_SENTINEL,
   };

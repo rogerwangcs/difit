@@ -11,6 +11,7 @@ interface ReviewdBarProps {
   sessions: ReviewdSession[];
   threadCount: number;
   submitting: boolean;
+  submitError?: string | null;
   onSubmit: () => void;
   onSwitchSession: (session: ReviewdSession) => void;
 }
@@ -25,6 +26,7 @@ export function ReviewdBar({
   sessions,
   threadCount,
   submitting,
+  submitError,
   onSubmit,
   onSwitchSession,
 }: ReviewdBarProps) {
@@ -46,10 +48,16 @@ export function ReviewdBar({
 
       <ReviewdSubmitButton
         threadCount={threadCount}
-        listening={session.listener_attached === true}
+        feedbackReady={session.feedback_ready ?? session.listener_attached === true}
         submitting={submitting}
         onSubmit={onSubmit}
       />
+
+      {submitError ? (
+        <span className="text-xs text-red-400" role="alert">
+          {submitError}
+        </span>
+      ) : null}
 
       {sessions.length > 1 && (
         <div className="relative" ref={menuRef}>
