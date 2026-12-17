@@ -10,38 +10,9 @@ interface DiffCodeLineProps {
   syntaxTheme?: string;
   filename?: string;
   diffSegments?: DiffSegment[];
-  showPrefixBorder?: boolean;
 }
 
-const getLinePrefix = (type: DiffLine['type']) => {
-  switch (type) {
-    case 'add':
-      return '+';
-    case 'delete':
-      return '-';
-    default:
-      return ' ';
-  }
-};
-
-const getPrefixClass = (type: DiffLine['type']) => {
-  switch (type) {
-    case 'add':
-      return 'text-code-accent bg-diff-addition-bg';
-    case 'delete':
-      return 'text-code-danger bg-diff-deletion-bg';
-    default:
-      return 'text-code-line-number bg-diff-code';
-  }
-};
-
-export function DiffCodeLine({
-  line,
-  syntaxTheme,
-  filename,
-  diffSegments,
-  showPrefixBorder = true,
-}: DiffCodeLineProps) {
+export function DiffCodeLine({ line, syntaxTheme, filename, diffSegments }: DiffCodeLineProps) {
   const { getOldTokens, getNewTokens } = useFileLevelTokensLookup();
   const getPrecomputedTokens = () => {
     const oldSideTokens =
@@ -59,22 +30,15 @@ export function DiffCodeLine({
 
   return (
     <div className="diff-code-line-host flex items-center relative">
-      <span
-        className={`w-5 text-center flex-shrink-0 ${showPrefixBorder ? 'border-r border-github-border' : ''} ${getPrefixClass(
-          line.type,
-        )}`}
-      >
-        {getLinePrefix(line.type)}
-      </span>
       {diffSegments ? (
         <WordLevelDiffHighlighter
           segments={diffSegments}
-          className="flex-1 px-3 text-code-primary whitespace-pre-wrap break-all overflow-wrap-break-word select-text"
+          className="flex-1 px-1 text-code-primary whitespace-pre-wrap break-all overflow-wrap-break-word select-text"
         />
       ) : (
         <EnhancedShikiSyntaxHighlighter
           code={line.content}
-          className="flex-1 px-3 text-code-primary whitespace-pre-wrap break-all overflow-wrap-break-word select-text [&_pre]:m-0 [&_pre]:p-0 [&_pre]:!bg-transparent [&_pre]:font-inherit [&_pre]:text-inherit [&_pre]:leading-inherit [&_code]:!bg-transparent [&_code]:font-inherit [&_code]:text-inherit [&_code]:leading-inherit"
+          className="flex-1 px-1 text-code-primary whitespace-pre-wrap break-all overflow-wrap-break-word select-text [&_pre]:m-0 [&_pre]:p-0 [&_pre]:!bg-transparent [&_pre]:font-inherit [&_pre]:text-inherit [&_pre]:leading-inherit [&_code]:!bg-transparent [&_code]:font-inherit [&_code]:text-inherit [&_code]:leading-inherit"
           syntaxTheme={syntaxTheme}
           filename={filename}
           precomputedTokens={getPrecomputedTokens()}

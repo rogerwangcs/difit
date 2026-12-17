@@ -52,7 +52,7 @@ export const DiffViewerHeader = ({
 
   return (
     <div
-      className={`bg-github-bg-secondary border-b border-github-border px-4 py-3 flex items-center justify-between flex-wrap gap-3 sticky top-0 z-10 ${
+      className={`bg-github-bg-secondary border-b border-github-border px-2 py-2 flex items-center justify-between flex-wrap gap-2 sticky top-0 z-10 ${
         isFocused ? 'keyboard-focused-file-header' : ''
       }`}
     >
@@ -107,7 +107,7 @@ export const DiffViewerHeader = ({
         )}
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2">
         {isChangedSinceViewed && !isReviewed && (
           <span
             className="inline-flex h-6 items-center rounded-full border border-github-warning px-2.5 text-xs font-medium text-github-warning"

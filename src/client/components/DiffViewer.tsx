@@ -12,6 +12,7 @@ import { type CursorPosition } from '../hooks/keyboardNavigation';
 import { type MergedChunk } from '../hooks/useExpandedLines';
 import { useFileLevelTokens } from '../hooks/useFileLevelTokens';
 import { isWholeFileHighlightExtension } from '../utils/languageDetection';
+import { isTestFile } from '../utils/testFiles';
 import { getViewerForFile } from '../viewers/registry';
 import type { DiffViewerBodyProps } from '../viewers/types';
 
@@ -330,7 +331,12 @@ export const DiffViewer = memo(function DiffViewer({
     reloadKey: diffVersion,
   });
 
-  const lineNumberWidth = '44px';
+  // Fit the widest line number: about 7.5px per digit plus 2px padding on each side
+  const lastChunk = mergedChunks[mergedChunks.length - 1];
+  const maxLineNumber = lastChunk
+    ? Math.max(lastChunk.oldStart + lastChunk.oldLines, lastChunk.newStart + lastChunk.newLines)
+    : 0;
+  const lineNumberWidth = `${Math.max(26, Math.ceil(String(maxLineNumber).length * 7.5) + 4)}px`;
   const ViewerComponent = viewer.Component;
   const viewerProps: DiffViewerBodyProps = {
     file,
@@ -361,7 +367,9 @@ export const DiffViewer = memo(function DiffViewer({
   return (
     <div
       ref={containerRef}
-      className="overflow-hidden rounded-lg border border-github-border bg-github-bg-secondary"
+      className={`overflow-hidden rounded-lg border border-github-border bg-github-bg-secondary ${
+        isTestFile(file.path) ? 'test-file-card' : ''
+      }`}
       style={{ '--line-number-width': lineNumberWidth } as React.CSSProperties}
     >
       <DiffViewerHeader
