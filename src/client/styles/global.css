@@ -86,10 +86,27 @@
   color: #6e7681;
 }
 
+/* Comment panes under a split diff row follow the resizable old/new divider */
+.split-pane-old,
+.split-pane-new {
+  --split-old-pane: calc(
+    var(--split-old-width, calc(50% - var(--line-number-width, 26px))) +
+      var(--line-number-width, 26px)
+  );
+}
+
+.split-pane-old {
+  width: var(--split-old-pane);
+}
+
+.split-pane-new {
+  width: calc(100% - var(--split-old-pane));
+}
+
 .diff-line-number-cell {
-  width: var(--line-number-width, 44px);
-  min-width: var(--line-number-width, 44px);
-  max-width: var(--line-number-width, 44px);
+  width: var(--line-number-width, 26px);
+  min-width: var(--line-number-width, 26px);
+  max-width: var(--line-number-width, 26px);
   padding: 0;
   border-right: none;
   text-align: center;
@@ -126,7 +143,9 @@
   display: block;
   box-sizing: border-box;
   width: 100%;
-  padding-inline: 8px;
+  padding-inline: 2px;
+  font-size: 0.75rem;
+  line-height: var(--diff-code-line-height);
   text-align: center;
   font-variant-numeric: tabular-nums;
   color: inherit;
@@ -143,8 +162,8 @@
 
 .diff-expand-row-actions {
   display: flex;
-  width: var(--line-number-width, 44px);
-  min-width: var(--line-number-width, 44px);
+  width: var(--line-number-width, 26px);
+  min-width: var(--line-number-width, 26px);
   flex-shrink: 0;
   flex-direction: column;
   align-items: stretch;
@@ -432,4 +451,18 @@ tr.drag-selected-last td::after {
 [data-color-vision="deuteranopia"][data-theme="light"] {
   --word-diff-added-bg: rgba(9, 105, 218, 0.3);
   --word-diff-removed-bg: rgba(191, 135, 0, 0.3);
+}
+
+/* A faint gold wash marks test files. It is an overlay so it also tints opaque headers and diff cells */
+.test-file-card {
+  position: relative;
+}
+
+.test-file-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background-color: rgb(212 167 44 / 6%);
 }

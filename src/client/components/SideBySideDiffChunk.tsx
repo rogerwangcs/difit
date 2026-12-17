@@ -23,6 +23,7 @@ import { CommentForm } from './CommentForm';
 import { CommentThreadCard } from './CommentThreadCard';
 import { EnhancedShikiSyntaxHighlighter } from './EnhancedShikiSyntaxHighlighter';
 import { OpenInEditorButton } from './OpenInEditorButton';
+import { SplitResizeHandle } from './SplitResizeHandle';
 import { WordLevelDiffHighlighter } from './WordLevelDiffHighlighter';
 
 interface SideBySideDiffChunkProps {
@@ -698,10 +699,10 @@ export function SideBySideDiffChunk({
                       )}
                   </LineNumberCell>
                   <td
-                    className={`w-1/2 p-0 align-top border-r border-github-border relative ${getSideBySideLineClass(sideLine.oldLine, isExpandedLine(sideLine.oldLine))} ${getSelectedLineStyle('old', sideLine)} ${highlightOldCell ? cellHighlightClass : ''}`}
+                    className={`p-0 align-top border-r border-github-border relative ${getSideBySideLineClass(sideLine.oldLine, isExpandedLine(sideLine.oldLine))} ${getSelectedLineStyle('old', sideLine)} ${highlightOldCell ? cellHighlightClass : ''}`}
                   >
                     {sideLine.oldLine && (
-                      <div className="diff-code-line-host flex items-center relative px-3">
+                      <div className="diff-code-line-host flex items-center relative px-1">
                         {sideLine.wordLevelDiff ? (
                           <WordLevelDiffHighlighter
                             segments={sideLine.wordLevelDiff.oldSegments}
@@ -721,6 +722,7 @@ export function SideBySideDiffChunk({
                         )}
                       </div>
                     )}
+                    <SplitResizeHandle />
                   </td>
 
                   {/* New side */}
@@ -761,10 +763,10 @@ export function SideBySideDiffChunk({
                       )}
                   </LineNumberCell>
                   <td
-                    className={`w-1/2 p-0 align-top relative ${getSideBySideLineClass(sideLine.newLine, isExpandedLine(sideLine.newLine))} ${getSelectedLineStyle('new', sideLine)} ${highlightNewCell ? cellHighlightClass : ''}`}
+                    className={`p-0 align-top relative ${getSideBySideLineClass(sideLine.newLine, isExpandedLine(sideLine.newLine))} ${getSelectedLineStyle('new', sideLine)} ${highlightNewCell ? cellHighlightClass : ''}`}
                   >
                     {sideLine.newLine && (
-                      <div className="diff-code-line-host flex items-center relative px-3">
+                      <div className="diff-code-line-host flex items-center relative px-1">
                         {sideLine.wordLevelDiff ? (
                           <WordLevelDiffHighlighter
                             segments={sideLine.wordLevelDiff.newSegments}
@@ -814,7 +816,15 @@ export function SideBySideDiffChunk({
                                   : 'justify-center'
                             }`}
                           >
-                            <div className={`${layout === 'full' ? 'w-full' : 'w-1/2'}`}>
+                            <div
+                              className={
+                                layout === 'full'
+                                  ? 'w-full'
+                                  : layout === 'left'
+                                    ? 'split-pane-old'
+                                    : 'split-pane-new'
+                              }
+                            >
                               <div className="m-2 mx-3">
                                 <CommentThreadCard
                                   thread={thread}
@@ -857,7 +867,11 @@ export function SideBySideDiffChunk({
                                 : 'justify-center'
                           }`}
                         >
-                          <div className={`w-1/2`}>
+                          <div
+                            className={
+                              commentingLine.side === 'old' ? 'split-pane-old' : 'split-pane-new'
+                            }
+                          >
                             <CommentForm
                               onSubmit={handleSubmitComment}
                               onCancel={handleCancelComment}
