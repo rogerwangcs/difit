@@ -21,6 +21,7 @@ import {
 } from '../utils/diffSelection';
 
 import { Checkbox } from './components/Checkbox';
+import { MEDIA_QUERIES } from './constants/breakpoints';
 import { CommentsDropdown } from './components/CommentsDropdown';
 import { CommentsListModal } from './components/CommentsListModal';
 import { DiffQuickMenu } from './components/DiffQuickMenu';
@@ -130,7 +131,11 @@ const getStoredSidebarOpen = (): boolean | null => {
   return null;
 };
 
-const getInitialFileTreeOpen = () => getStoredSidebarOpen() ?? true;
+const isMobileViewport = () => window.matchMedia(MEDIA_QUERIES.mobile).matches;
+
+// On a phone the file tree is a drawer over the diff, so it starts closed. The saved open state belongs to the desktop layout.
+const getInitialFileTreeOpen = () =>
+  isMobileViewport() ? false : (getStoredSidebarOpen() ?? true);
 
 function App() {
   const [diffData, setDiffData] = useState<DiffResponse | null>(null);
@@ -829,7 +834,9 @@ function App() {
         }
       }
 
-      if (typeof client.sidebarOpen === 'boolean') {
+      if (isMobileViewport()) {
+        // The drawer state is not shared with the desktop layout.
+      } else if (typeof client.sidebarOpen === 'boolean') {
         setIsFileTreeOpen(client.sidebarOpen);
       } else {
         const localSidebarOpen = getStoredSidebarOpen();
@@ -874,7 +881,9 @@ function App() {
       skipInitialSidebarOpenSaveRef.current = false;
       return;
     }
-    saveClientSettings({ sidebarOpen: isFileTreeOpen });
+    if (!isMobileViewport()) {
+      saveClientSettings({ sidebarOpen: isFileTreeOpen });
+    }
   }, [isFileTreeOpen]);
 
   // Fetch revision options on mount
