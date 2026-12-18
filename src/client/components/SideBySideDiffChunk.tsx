@@ -7,6 +7,7 @@ import {
   type CommentThread,
   type LineNumber,
   type LineSelection,
+  type CommentKind,
 } from '../../types/diff';
 import { type CursorPosition } from '../hooks/keyboardNavigation';
 import {
@@ -42,6 +43,7 @@ interface SideBySideDiffChunkProps {
   onReplyToThread: (threadId: string, body: string) => Promise<void>;
   onRemoveMessage: (threadId: string, messageId: string) => void;
   onUpdateMessage: (threadId: string, messageId: string, newBody: string) => void;
+  onSetThreadKind?: (threadId: string, kind: CommentKind) => void;
   syntaxTheme?: string;
   cursor?: CursorPosition | null;
   fileIndex?: number;
@@ -153,6 +155,7 @@ export function SideBySideDiffChunk({
   onReplyToThread,
   onRemoveMessage,
   onUpdateMessage,
+  onSetThreadKind,
   syntaxTheme,
   cursor = null,
   fileIndex = 0,
@@ -834,6 +837,7 @@ export function SideBySideDiffChunk({
                                   onReplyToThread={onReplyToThread}
                                   onRemoveMessage={onRemoveMessage}
                                   onUpdateMessage={onUpdateMessage}
+                                  onSetThreadKind={onSetThreadKind}
                                   syntaxTheme={syntaxTheme}
                                 />
                               </div>

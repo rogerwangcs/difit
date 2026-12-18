@@ -6,6 +6,7 @@ import {
   type DiffSide,
   type CommentThread,
   type LineNumber,
+  type CommentKind,
 } from '../../types/diff';
 import { FileLevelTokensProvider } from '../contexts/FileLevelTokensContext';
 import { type CursorPosition } from '../hooks/keyboardNavigation';
@@ -40,6 +41,7 @@ interface DiffViewerProps {
   onReplyToThread: (threadId: string, body: string) => Promise<void>;
   onRemoveMessage: (threadId: string, messageId: string) => void;
   onUpdateMessage: (threadId: string, messageId: string, newBody: string) => void;
+  onSetThreadKind?: (threadId: string, kind: CommentKind) => void;
   onOpenInEditor?: (filePath: string, lineNumber: number) => void;
   syntaxTheme?: string;
   baseCommitish?: string;
@@ -191,6 +193,7 @@ export const DiffViewer = memo(function DiffViewer({
   onReplyToThread,
   onRemoveMessage,
   onUpdateMessage,
+  onSetThreadKind,
   onOpenInEditor,
   syntaxTheme,
   baseCommitish,
@@ -358,6 +361,7 @@ export const DiffViewer = memo(function DiffViewer({
     onReplyToThread,
     onRemoveMessage,
     onUpdateMessage,
+    onSetThreadKind,
     onOpenInEditor,
     onLineClick,
     commentTrigger,

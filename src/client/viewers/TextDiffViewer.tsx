@@ -23,6 +23,7 @@ export function TextDiffViewer({
   onReplyToThread,
   onRemoveMessage,
   onUpdateMessage,
+  onSetThreadKind,
   onLineClick,
   onOpenInEditor,
   commentTrigger,
@@ -109,6 +110,7 @@ export function TextDiffViewer({
                 onReplyToThread={onReplyToThread}
                 onRemoveMessage={onRemoveMessage}
                 onUpdateMessage={onUpdateMessage}
+                onSetThreadKind={onSetThreadKind}
                 onOpenInEditor={onOpenInEditor}
                 mode={diffMode}
                 syntaxTheme={syntaxTheme}

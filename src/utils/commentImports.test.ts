@@ -170,6 +170,23 @@ describe('commentImports', () => {
       vi.useRealTimers();
     });
 
+    it('keeps the kind of an imported thread', () => {
+      const result = mergeCommentImports(
+        [],
+        [
+          {
+            type: 'thread',
+            kind: 'question',
+            filePath: 'src/example.ts',
+            position: { side: 'new', line: 10 },
+            body: 'Why?',
+          },
+        ],
+      );
+
+      expect(result.threads[0]?.kind).toBe('question');
+    });
+
     it('skips a duplicate thread import with the same root message', () => {
       const existing = [createThread({ id: 'thread-1', body: 'Imported thread' })];
 

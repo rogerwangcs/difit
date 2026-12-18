@@ -1,6 +1,7 @@
 import type {
   CommentImport,
   DiffCommentPosition,
+  CommentKind,
   DiffCommentThread,
   DiffLineRange,
   DiffCommentCodeSnapshot,
@@ -105,6 +106,16 @@ function normalizeOptionalString(value: unknown, fieldName: string): string | un
   return value;
 }
 
+function normalizeKind(value: unknown): CommentKind | undefined {
+  if (value === undefined) {
+    return undefined;
+  }
+  if (value !== 'edit' && value !== 'question') {
+    throw new Error('Invalid comment import field: kind');
+  }
+  return value;
+}
+
 function normalizeRequiredBody(value: unknown): string {
   if (typeof value !== 'string') {
     throw new Error('Invalid comment import field: body');
@@ -144,6 +155,7 @@ function normalizeCommentImportEntry(value: unknown): CommentImport {
     createdAt,
     updatedAt,
     codeSnapshot: normalizeCodeSnapshot(value.codeSnapshot),
+    kind: normalizeKind(value.kind),
   };
 
   return normalized as CommentImport;
@@ -254,6 +266,7 @@ function createImportedThread(commentImport: ThreadCommentImport, now: string): 
 
   return {
     id: threadId,
+    kind: commentImport.kind,
     filePath: commentImport.filePath,
     createdAt,
     updatedAt,
@@ -327,6 +340,7 @@ function cloneMessage(message: DiffCommentMessage): DiffCommentMessage {
 function cloneThread(thread: DiffCommentThread): DiffCommentThread {
   return {
     id: thread.id,
+    kind: thread.kind,
     filePath: thread.filePath,
     createdAt: thread.createdAt,
     updatedAt: thread.updatedAt,
@@ -415,6 +429,7 @@ function mergeThread(
 
   return {
     ...cloneThread(existingThread),
+    kind: existingThread.kind ?? incomingThread.kind,
     createdAt:
       existingThread.createdAt.localeCompare(incomingThread.createdAt) <= 0
         ? existingThread.createdAt
@@ -463,6 +478,7 @@ export function serializeCommentImports(commentImports: CommentImport[]): string
         side: commentImport.position.side,
         line: serializeLineRange(commentImport.position.line),
       },
+      kind: commentImport.kind,
       body: commentImport.body,
       author: commentImport.author,
       createdAt: commentImport.createdAt,

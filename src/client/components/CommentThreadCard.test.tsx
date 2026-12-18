@@ -417,4 +417,40 @@ describe('CommentThreadCard', () => {
 
     expect(onRemoveMessage).toHaveBeenCalledWith('thread-1', 'message-2');
   });
+
+  it('flips the thread kind chip between edit and question', async () => {
+    const onSetThreadKind = vi.fn();
+    const user = userEvent.setup();
+    const { rerender } = render(
+      <CommentThreadCard
+        thread={mockThread}
+        onGeneratePrompt={() => 'thread prompt'}
+        onRemoveThread={vi.fn()}
+        onReplyToThread={vi.fn().mockResolvedValue(undefined)}
+        onRemoveMessage={vi.fn()}
+        onUpdateMessage={vi.fn()}
+        onSetThreadKind={onSetThreadKind}
+      />,
+    );
+
+    const chip = screen.getByTestId('thread-kind-chip');
+    expect(chip).toHaveTextContent('Edit');
+    await user.click(chip);
+    expect(onSetThreadKind).toHaveBeenCalledWith('thread-1', 'question');
+
+    rerender(
+      <CommentThreadCard
+        thread={{ ...mockThread, kind: 'question' }}
+        onGeneratePrompt={() => 'thread prompt'}
+        onRemoveThread={vi.fn()}
+        onReplyToThread={vi.fn().mockResolvedValue(undefined)}
+        onRemoveMessage={vi.fn()}
+        onUpdateMessage={vi.fn()}
+        onSetThreadKind={onSetThreadKind}
+      />,
+    );
+    expect(screen.getByTestId('thread-kind-chip')).toHaveTextContent('Question');
+    await user.click(screen.getByTestId('thread-kind-chip'));
+    expect(onSetThreadKind).toHaveBeenLastCalledWith('thread-1', 'edit');
+  });
 });
