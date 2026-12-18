@@ -15,6 +15,8 @@ export default defineConfig({
       },
     },
   ],
+  // Relative asset URLs let a reverse proxy mount the app below a path prefix such as /review/15666/.
+  base: './',
   root: 'src/client',
   publicDir: '../../public',
   build: {

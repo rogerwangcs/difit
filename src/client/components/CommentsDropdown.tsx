@@ -1,4 +1,4 @@
-import { Copy, Eraser, ChevronDown, Check, List } from 'lucide-react';
+import { Copy, Eraser, ChevronDown, Check, List, MessageSquare } from 'lucide-react';
 import { useState, useRef } from 'react';
 
 import { useClickOutside } from '../hooks/useClickOutside';
@@ -11,6 +11,8 @@ interface CommentsDropdownProps {
   onViewAll?: () => void;
   direction?: 'down' | 'up';
   compact?: boolean;
+  // A single icon button with the comment count, for tight headers. Its menu holds every action.
+  iconOnly?: boolean;
 }
 
 export function CommentsDropdown({
@@ -21,6 +23,7 @@ export function CommentsDropdown({
   onViewAll,
   direction = 'down',
   compact = false,
+  iconOnly = false,
 }: CommentsDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -51,6 +54,52 @@ export function CommentsDropdown({
     : isCopiedAll
       ? 'Copied All!'
       : `Copy All Prompt (${commentsCount})`;
+
+  if (iconOnly) {
+    const itemClass =
+      'w-full text-left px-3 py-2 text-xs flex items-center gap-2 whitespace-nowrap text-github-text-primary hover:bg-github-bg-tertiary transition-colors';
+    return (
+      <div className="relative shrink-0" ref={dropdownRef}>
+        <button
+          type="button"
+          onClick={() => setIsOpen(!isOpen)}
+          className="relative p-2 text-github-text-secondary hover:text-github-text-primary hover:bg-github-bg-tertiary rounded transition-colors"
+          aria-expanded={isOpen}
+          aria-label={`Comments (${commentsCount})`}
+          title={`Comments (${commentsCount})`}
+        >
+          {isCopiedAll ? <Check size={18} /> : <MessageSquare size={18} />}
+          <span
+            className="absolute top-0.5 right-0 min-w-4 h-4 px-1 rounded-full text-[10px] leading-4 text-center font-semibold"
+            style={{
+              backgroundColor: 'var(--color-yellow-btn-bg)',
+              color: 'var(--color-yellow-btn-text)',
+            }}
+          >
+            {commentsCount}
+          </span>
+        </button>
+        {isOpen && (
+          <div className="absolute right-0 top-full mt-1 z-50 rounded border border-github-border bg-github-bg-primary shadow-lg py-1">
+            <button type="button" onClick={handleCopyAll} className={itemClass}>
+              <Copy size={12} />
+              Copy All Prompt ({commentsCount})
+            </button>
+            {onViewAll && (
+              <button type="button" onClick={handleViewAll} className={itemClass}>
+                <List size={12} />
+                View All Comments
+              </button>
+            )}
+            <button type="button" onClick={handleDeleteAll} className={itemClass}>
+              <Eraser size={12} />
+              Cleanup All Prompt
+            </button>
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="relative" ref={dropdownRef}>

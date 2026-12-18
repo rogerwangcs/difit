@@ -3,6 +3,8 @@ interface ReviewdSubmitButtonProps {
   feedbackReady: boolean;
   submitting: boolean;
   onSubmit: () => void;
+  // Shortens the label for narrow screens.
+  compact?: boolean;
 }
 
 export function ReviewdSubmitButton({
@@ -10,9 +12,12 @@ export function ReviewdSubmitButton({
   feedbackReady,
   submitting,
   onSubmit,
+  compact = false,
 }: ReviewdSubmitButtonProps) {
   const disabled = !feedbackReady || threadCount < 1 || submitting;
-  const label = submitting ? 'Submitting…' : `Submit feedback (${threadCount})`;
+  const label = submitting
+    ? 'Submitting…'
+    : `${compact ? 'Submit' : 'Submit feedback'} (${threadCount})`;
 
   return (
     <button
