@@ -367,7 +367,7 @@ export const DiffViewer = memo(function DiffViewer({
   return (
     <div
       ref={containerRef}
-      className={`overflow-hidden rounded-lg border border-github-border bg-github-bg-secondary ${
+      className={`overflow-clip rounded-lg border border-github-border bg-github-bg-secondary ${
         isTestFile(file.path) ? 'test-file-card' : ''
       }`}
       style={{ '--line-number-width': lineNumberWidth } as React.CSSProperties}
