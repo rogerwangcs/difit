@@ -228,7 +228,6 @@ function App() {
     onClearComments: () => clearAllComments({ resetAppliedCommentImportIds: true }),
   });
 
-  const showMobileCommentsBar = isMobile && threads.length > 0;
   const commentsContextKey = useMemo(() => {
     if (!resolvedSelectionKey) {
       return null;
@@ -1247,6 +1246,16 @@ function App() {
             onOpenSettings={() => setIsSettingsOpen(true)}
             actions={
               <>
+                {threads.length > 0 && (
+                  <CommentsDropdown
+                    commentsCount={threads.length}
+                    isCopiedAll={isCopiedAll}
+                    onCopyAll={handleCopyAllComments}
+                    onDeleteAll={clearAllComments}
+                    onViewAll={() => setIsCommentsListOpen(true)}
+                    iconOnly
+                  />
+                )}
                 <ReloadButton
                   shouldReload={shouldReload}
                   isReloading={watchState.isReloading}
@@ -1558,10 +1567,7 @@ function App() {
             />
           )}
 
-          <main
-            ref={diffScrollContainerRef}
-            className={`flex-1 overflow-y-auto ${showMobileCommentsBar ? 'pb-16' : ''}`}
-          >
+          <main ref={diffScrollContainerRef} className="flex-1 overflow-y-auto">
             <div className="flex flex-col gap-1 p-1">
               {diffData.files.map((file, fileIndex) => {
                 const fileThreads = threadsByFile.get(file.path) ?? EMPTY_COMMENT_THREADS;
@@ -1648,20 +1654,6 @@ function App() {
             </div>
           </main>
         </div>
-
-        {showMobileCommentsBar && (
-          <div className="fixed bottom-0 left-0 right-0 z-20 bg-github-bg-secondary border-t border-github-border px-4 py-2 flex justify-end">
-            <CommentsDropdown
-              commentsCount={threads.length}
-              isCopiedAll={isCopiedAll}
-              onCopyAll={handleCopyAllComments}
-              onDeleteAll={clearAllComments}
-              onViewAll={() => setIsCommentsListOpen(true)}
-              direction="up"
-              compact
-            />
-          </div>
-        )}
 
         {isSettingsOpen && (
           <SettingsModal
