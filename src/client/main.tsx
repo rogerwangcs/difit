@@ -4,6 +4,9 @@ import { HotkeysProvider } from 'react-hotkeys-hook';
 
 import App from './App';
 import './styles/global.css';
+import { installBasePath } from './utils/basePath';
+
+installBasePath();
 
 const rootElement = document.getElementById('root');
 
