@@ -3,6 +3,7 @@ import { useState, useEffect, useCallback } from 'react';
 import {
   type BaseMode,
   type CommentImport,
+  type CommentKind,
   type CommentThread,
   type DiffContextStorage,
   type DiffCommentThread,
@@ -43,6 +44,7 @@ interface UseDiffCommentsReturn {
   replyToThread: (params: ReplyToThreadParams) => void;
   removeThread: (threadId: string) => void;
   updateComment: (commentId: string, newBody: string) => void;
+  setThreadKind: (threadId: string, kind: CommentKind) => void;
   removeMessage: (threadId: string, messageId: string) => void;
   updateMessage: (threadId: string, messageId: string, newBody: string) => void;
   clearAllComments: (options?: { resetAppliedCommentImportIds?: boolean }) => void;
@@ -55,6 +57,7 @@ interface UseDiffCommentsReturn {
 function normalizeThread(thread: DiffCommentThread): CommentThread {
   return {
     id: thread.id,
+    kind: thread.kind,
     file: thread.filePath,
     line:
       typeof thread.position.line === 'number'
@@ -321,6 +324,16 @@ export function useDiffComments(
     [saveThreads, threads],
   );
 
+  const setThreadKind = useCallback(
+    (threadId: string, kind: CommentKind) => {
+      const newThreads = threads.map((thread) =>
+        thread.id === threadId ? { ...thread, kind, updatedAt: new Date().toISOString() } : thread,
+      );
+      saveThreads(newThreads);
+    },
+    [saveThreads, threads],
+  );
+
   const updateComment = useCallback(
     (commentId: string, newBody: string) => {
       updateMessage(commentId, commentId, newBody);
@@ -460,6 +473,7 @@ export function useDiffComments(
     replyToThread,
     removeThread,
     updateComment,
+    setThreadKind,
     removeMessage,
     updateMessage,
     clearAllComments: clearAllCommentsWithOptions,

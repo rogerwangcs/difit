@@ -1,7 +1,17 @@
-import { Check, ChevronDown, ChevronRight, Copy, Edit2, MessageSquare, Trash2 } from 'lucide-react';
+import {
+  Check,
+  ChevronDown,
+  ChevronRight,
+  Copy,
+  Edit2,
+  HelpCircle,
+  MessageSquare,
+  Pencil,
+  Trash2,
+} from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react';
 
-import { type CommentThread, type DiffCommentMessage } from '../../types/diff';
+import { type CommentKind, type CommentThread, type DiffCommentMessage } from '../../types/diff';
 import { useClickOutside } from '../hooks/useClickOutside';
 import { copyTextToClipboard } from '../utils/clipboard';
 
@@ -194,6 +204,7 @@ interface CommentThreadCardProps {
   onReplyToThread: (threadId: string, body: string) => Promise<void>;
   onRemoveMessage: (threadId: string, messageId: string) => void;
   onUpdateMessage: (threadId: string, messageId: string, newBody: string) => void;
+  onSetThreadKind?: (threadId: string, kind: CommentKind) => void;
   onClick?: (e: React.MouseEvent) => void;
   syntaxTheme?: string;
 }
@@ -207,6 +218,7 @@ export function CommentThreadCard({
   onReplyToThread,
   onRemoveMessage,
   onUpdateMessage,
+  onSetThreadKind,
   onClick,
   syntaxTheme,
 }: CommentThreadCardProps) {
@@ -236,13 +248,16 @@ export function CommentThreadCard({
 
   const rootMessage = thread.messages[0];
   if (!rootMessage) return null;
+  const isQuestion = thread.kind === 'question';
 
   return (
     <div
       id={`comment-thread-${thread.id}`}
-      className={`rounded-md border border-yellow-600/50 border-l-4 border-l-yellow-400 bg-github-bg-tertiary p-3 shadow-sm transition-all ${
-        onClick ? 'cursor-pointer hover:shadow-md' : ''
-      }`}
+      className={`rounded-md border border-l-4 bg-github-bg-tertiary p-3 shadow-sm transition-all ${
+        isQuestion
+          ? 'border-blue-500/60 border-l-blue-400'
+          : 'border-yellow-600/50 border-l-yellow-400'
+      } ${onClick ? 'cursor-pointer hover:shadow-md' : ''}`}
       onClick={onClick}
     >
       <div className={`flex items-center justify-between gap-3 ${isCollapsed ? '' : 'mb-3'}`}>
@@ -297,6 +312,30 @@ export function CommentThreadCard({
         </div>
         {!isCollapsed && (
           <div className="flex items-center gap-2">
+            {onSetThreadKind && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSetThreadKind(thread.id, isQuestion ? 'edit' : 'question');
+                }}
+                className={`inline-flex h-5 shrink-0 items-center gap-1 rounded-full border px-2 text-[10px] font-medium transition-colors ${
+                  isQuestion
+                    ? 'border-blue-500/60 bg-blue-500/15 text-blue-400 hover:bg-blue-500/25'
+                    : 'border-github-border bg-github-bg-primary text-github-text-secondary hover:text-github-text-primary'
+                }`}
+                title={
+                  isQuestion
+                    ? 'Question: the agent replies without changing code. Click to make it an edit request.'
+                    : 'Edit: the agent changes code. Click to make it a question.'
+                }
+                aria-label={`Comment type: ${isQuestion ? 'question' : 'edit'}. Click to switch.`}
+                data-testid="thread-kind-chip"
+              >
+                {isQuestion ? <HelpCircle size={10} /> : <Pencil size={10} />}
+                {isQuestion ? 'Question' : 'Edit'}
+              </button>
+            )}
             <button
               type="button"
               onClick={handleCopyThread}

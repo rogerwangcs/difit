@@ -8,6 +8,7 @@ import {
   type LineNumber,
   type DiffViewMode,
   type LineSelection,
+  type CommentKind,
 } from '../../types/diff';
 import { DEFAULT_DIFF_VIEW_MODE } from '../../utils/diffMode';
 import { type CursorPosition } from '../hooks/keyboardNavigation';
@@ -39,6 +40,7 @@ interface DiffChunkProps {
   onReplyToThread: (threadId: string, body: string) => Promise<void>;
   onRemoveMessage: (threadId: string, messageId: string) => void;
   onUpdateMessage: (threadId: string, messageId: string, newBody: string) => void;
+  onSetThreadKind?: (threadId: string, kind: CommentKind) => void;
   mode?: DiffViewMode;
   syntaxTheme?: string;
   cursor?: CursorPosition | null;
@@ -70,6 +72,7 @@ export const DiffChunk = memo(function DiffChunk({
   onReplyToThread,
   onRemoveMessage,
   onUpdateMessage,
+  onSetThreadKind,
   mode = DEFAULT_DIFF_VIEW_MODE,
   syntaxTheme,
   cursor = null,
@@ -399,6 +402,7 @@ export const DiffChunk = memo(function DiffChunk({
         onReplyToThread={onReplyToThread}
         onRemoveMessage={onRemoveMessage}
         onUpdateMessage={onUpdateMessage}
+        onSetThreadKind={onSetThreadKind}
         onOpenInEditor={onOpenInEditor}
         syntaxTheme={syntaxTheme}
         cursor={cursor}
@@ -530,6 +534,7 @@ export const DiffChunk = memo(function DiffChunk({
                               onReplyToThread={onReplyToThread}
                               onRemoveMessage={onRemoveMessage}
                               onUpdateMessage={onUpdateMessage}
+                              onSetThreadKind={onSetThreadKind}
                               syntaxTheme={syntaxTheme}
                             />
                           </div>

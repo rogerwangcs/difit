@@ -109,9 +109,13 @@ export interface DiffCommentMessage {
   updatedAt: string;
 }
 
+// Reviewer intent for a thread: 'edit' (default) asks the agent to change code, 'question' asks for an answer only.
+export type CommentKind = 'edit' | 'question';
+
 // New data structures for enhanced comment and viewed state management
 export interface DiffCommentThread {
   id: string;
+  kind?: CommentKind;
   filePath: string;
   createdAt: string; // ISO 8601 format
   updatedAt: string; // ISO 8601 format
@@ -132,6 +136,7 @@ interface CommentImportBase {
   createdAt?: string;
   updatedAt?: string;
   codeSnapshot?: DiffCommentCodeSnapshot;
+  kind?: CommentKind;
 }
 
 export interface ThreadCommentImport extends CommentImportBase {
@@ -189,6 +194,7 @@ export interface DiffContextStorage {
 
 export interface CommentThread {
   id: string;
+  kind?: CommentKind;
   file: string;
   line: LineNumber;
   side?: DiffSide;

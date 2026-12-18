@@ -2,7 +2,7 @@ import { X } from 'lucide-react';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { useHotkeys, useHotkeysContext } from 'react-hotkeys-hook';
 
-import type { CommentThread } from '../../types/diff';
+import type { CommentKind, CommentThread } from '../../types/diff';
 
 import { CommentThreadCard } from './CommentThreadCard';
 interface CommentsListModalProps {
@@ -16,6 +16,7 @@ interface CommentsListModalProps {
   onReplyToThread: (threadId: string, body: string) => Promise<void>;
   onRemoveMessage: (threadId: string, messageId: string) => void;
   onUpdateMessage: (threadId: string, messageId: string, newBody: string) => void;
+  onSetThreadKind?: (threadId: string, kind: CommentKind) => void;
   syntaxTheme?: string;
 }
 
@@ -30,6 +31,7 @@ export function CommentsListModal({
   onReplyToThread,
   onRemoveMessage,
   onUpdateMessage,
+  onSetThreadKind,
   syntaxTheme,
 }: CommentsListModalProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -180,6 +182,7 @@ export function CommentsListModal({
                         onReplyToThread={onReplyToThread}
                         onRemoveMessage={onRemoveMessage}
                         onUpdateMessage={onUpdateMessage}
+                        onSetThreadKind={onSetThreadKind}
                         syntaxTheme={syntaxTheme}
                         onClick={(e) => {
                           e.stopPropagation();

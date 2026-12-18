@@ -203,6 +203,7 @@ function App() {
     removeThread,
     removeMessage,
     updateMessage,
+    setThreadKind,
     clearAllComments,
     generateThreadPrompt,
     generateAllCommentsPrompt,
@@ -540,6 +541,7 @@ function App() {
     () =>
       threads.map((thread) => ({
         id: thread.id,
+        kind: thread.kind,
         file: thread.filePath,
         line:
           typeof thread.position.line === 'number'
@@ -1609,6 +1611,7 @@ function App() {
                         onReplyToThread={handleReplyToThread}
                         onRemoveMessage={removeMessage}
                         onUpdateMessage={updateMessage}
+                        onSetThreadKind={setThreadKind}
                         onOpenInEditor={canOpenInEditor ? handleOpenInEditor : undefined}
                         baseCommitish={diffData.baseCommitish}
                         targetCommitish={diffData.targetCommitish}
@@ -1677,6 +1680,7 @@ function App() {
           onReplyToThread={handleReplyToThread}
           onRemoveMessage={removeMessage}
           onUpdateMessage={updateMessage}
+          onSetThreadKind={setThreadKind}
         />
       </div>
     </WordHighlightProvider>

@@ -606,6 +606,7 @@ export async function startServer(
   function toCommentThread(thread: DiffCommentThread): CommentThread {
     return {
       id: thread.id,
+      kind: thread.kind,
       file: thread.filePath,
       line:
         typeof thread.position.line === 'number'
@@ -654,6 +655,7 @@ export async function startServer(
 
     return {
       id: threadId,
+      kind: thread.kind,
       filePath:
         typeof thread.file === 'string' && thread.file.length > 0 ? thread.file : '<unknown file>',
       createdAt: thread.createdAt || firstMessage?.createdAt || now,

@@ -1,4 +1,4 @@
-import type { BaseMode, Comment, CommentThread, DiffSide } from '../types/diff';
+import type { BaseMode, Comment, CommentKind, CommentThread, DiffSide } from '../types/diff';
 
 import { hasSuggestionBlock, parseSuggestionBlocks } from './suggestionUtils.js';
 
@@ -14,9 +14,16 @@ export interface CommentPromptDiffContext {
   resolvedTargetCommitish?: string;
 }
 
-function formatCommentLocation(file: string, line: number | number[], side?: DiffSide): string {
+function formatCommentLocation(
+  file: string,
+  line: number | number[],
+  side?: DiffSide,
+  kind?: CommentKind,
+): string {
   const filePath = file || '<unknown file>';
-  return `${filePath}:${getLineInfo(line)}${side === 'old' ? ' (old)' : ''}`;
+  // Only questions are tagged: an untagged comment means "make this change".
+  const kindTag = kind === 'question' ? ' [question]' : '';
+  return `${filePath}:${getLineInfo(line)}${side === 'old' ? ' (old)' : ''}${kindTag}`;
 }
 
 function isNonRangeCommitish(commitish: string): boolean {
@@ -130,7 +137,9 @@ export function formatAllCommentsPrompt(comments: Comment[]): string {
 }
 
 export function formatCommentThreadPrompt(thread: CommentThread): string {
-  const sections: string[] = [formatCommentLocation(thread.file, thread.line, thread.side)];
+  const sections: string[] = [
+    formatCommentLocation(thread.file, thread.line, thread.side, thread.kind),
+  ];
 
   thread.messages.forEach((message, index) => {
     if (index === 0) {

@@ -368,4 +368,33 @@ Explain why this was removed.`);
       expect(result).toContain('Total comments: 1');
     });
   });
+
+  describe('question kind', () => {
+    const base: CommentThread = {
+      id: 't1',
+      file: 'src/a.ts',
+      line: 12,
+      createdAt: '2024-01-01T00:00:00Z',
+      updatedAt: '2024-01-01T00:00:00Z',
+      messages: [
+        {
+          id: 'm1',
+          body: 'Why?',
+          createdAt: '2024-01-01T00:00:00Z',
+          updatedAt: '2024-01-01T00:00:00Z',
+        },
+      ],
+    };
+
+    it('tags question threads on the location line', () => {
+      expect(formatCommentThreadPrompt({ ...base, kind: 'question' })).toBe(
+        'src/a.ts:L12 [question]\nWhy?',
+      );
+    });
+
+    it('leaves edit and unset threads untagged', () => {
+      expect(formatCommentThreadPrompt(base)).toBe('src/a.ts:L12\nWhy?');
+      expect(formatCommentThreadPrompt({ ...base, kind: 'edit' })).toBe('src/a.ts:L12\nWhy?');
+    });
+  });
 });

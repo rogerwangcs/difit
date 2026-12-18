@@ -1,6 +1,13 @@
 import type { ComponentType } from 'react';
 
-import type { CommentThread, DiffFile, DiffSide, DiffViewMode, LineNumber } from '../../types/diff';
+import type {
+  CommentKind,
+  CommentThread,
+  DiffFile,
+  DiffSide,
+  DiffViewMode,
+  LineNumber,
+} from '../../types/diff';
 import type { CursorPosition } from '../hooks/keyboardNavigation';
 import type { MergedChunk } from '../hooks/useExpandedLines';
 
@@ -38,6 +45,7 @@ export type DiffViewerBodyProps = {
   onReplyToThread: (threadId: string, body: string) => Promise<void>;
   onRemoveMessage: (threadId: string, messageId: string) => void;
   onUpdateMessage: (threadId: string, messageId: string, newBody: string) => void;
+  onSetThreadKind?: (threadId: string, kind: CommentKind) => void;
   onOpenInEditor?: (filePath: string, lineNumber: number) => void;
   onLineClick?: (
     fileIndex: number,
