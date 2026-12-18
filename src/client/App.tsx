@@ -1502,7 +1502,7 @@ function App() {
               id="file-tree-panel"
               className={`flex min-h-0 flex-col bg-github-bg-primary ${
                 isMobile
-                  ? 'fixed inset-y-0 right-0 z-40 w-[min(85vw,360px)] border-l border-github-border transition-transform duration-300 ease-out p-1'
+                  ? 'fixed inset-y-0 left-0 z-40 w-[min(85vw,360px)] border-r border-github-border transition-transform duration-300 ease-out p-1'
                   : 'relative min-h-0 p-1'
               }`}
               style={{
@@ -1513,7 +1513,7 @@ function App() {
                 transform: isMobile
                   ? isFileTreeOpen
                     ? 'translateX(0)'
-                    : 'translateX(100%)'
+                    : 'translateX(-100%)'
                   : undefined,
               }}
             >
