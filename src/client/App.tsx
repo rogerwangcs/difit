@@ -24,6 +24,7 @@ import { Checkbox } from './components/Checkbox';
 import { MEDIA_QUERIES } from './constants/breakpoints';
 import { CommentsDropdown } from './components/CommentsDropdown';
 import { CommentsListModal } from './components/CommentsListModal';
+import { DiffMinimap } from './components/DiffMinimap';
 import { DiffQuickMenu } from './components/DiffQuickMenu';
 import { DiffViewer } from './components/DiffViewer';
 import { FileList } from './components/FileList';
@@ -1569,93 +1570,96 @@ function App() {
             />
           )}
 
-          <main ref={diffScrollContainerRef} className="flex-1 overflow-y-auto">
-            <div className="flex flex-col gap-1 p-1">
-              {diffData.files.map((file, fileIndex) => {
-                const fileThreads = threadsByFile.get(file.path) ?? EMPTY_COMMENT_THREADS;
-                const mergedChunks =
-                  getMergedChunksForVersion(mergedChunksState, diffDataVersion, file.path) ??
-                  EMPTY_MERGED_CHUNKS;
-                const isRendered = renderedFilePaths.has(file.path);
-                return (
-                  <div
-                    key={file.path}
-                    id={getFileElementId(file.path)}
-                    data-file-path={file.path}
-                    data-rendered={isRendered ? 'true' : 'false'}
-                    ref={(node) => registerLazyFileContainer(file.path, node)}
-                    onMouseEnter={() => {
-                      hoveredFileIndexRef.current = fileIndex;
-                    }}
-                    onMouseLeave={() => {
-                      if (hoveredFileIndexRef.current === fileIndex) {
-                        hoveredFileIndexRef.current = null;
-                      }
-                    }}
-                  >
-                    {isRendered ? (
-                      <DiffViewer
-                        file={file}
-                        threads={fileThreads}
-                        showAuthorBadges={showAuthorBadges}
-                        diffMode={diffMode}
-                        reviewedFiles={viewedFiles}
-                        isChangedSinceViewed={changedSinceViewedFiles.has(file.path)}
-                        onToggleReviewed={handleViewedButtonToggle}
-                        collapsedFiles={collapsedFiles}
-                        onToggleCollapsed={toggleFileCollapsed}
-                        onToggleAllCollapsed={toggleAllFilesCollapsed}
-                        onAddComment={handleAddComment}
-                        onGenerateThreadPrompt={handleGenerateThreadPrompt}
-                        onRemoveThread={removeThread}
-                        onReplyToThread={handleReplyToThread}
-                        onRemoveMessage={removeMessage}
-                        onUpdateMessage={updateMessage}
-                        onSetThreadKind={setThreadKind}
-                        onOpenInEditor={canOpenInEditor ? handleOpenInEditor : undefined}
-                        baseCommitish={diffData.baseCommitish}
-                        targetCommitish={diffData.targetCommitish}
-                        cursor={cursor?.fileIndex === fileIndex ? cursor : null}
-                        isFocused={cursor?.fileIndex === fileIndex}
-                        fileIndex={fileIndex}
-                        onLineClick={handleLineClick}
-                        commentTrigger={
-                          commentTrigger?.fileIndex === fileIndex ? commentTrigger : null
+          <div className="relative flex min-h-0 min-w-0 flex-1">
+            <main ref={diffScrollContainerRef} className="flex-1 overflow-y-auto">
+              <div className="flex flex-col gap-1 p-1">
+                {diffData.files.map((file, fileIndex) => {
+                  const fileThreads = threadsByFile.get(file.path) ?? EMPTY_COMMENT_THREADS;
+                  const mergedChunks =
+                    getMergedChunksForVersion(mergedChunksState, diffDataVersion, file.path) ??
+                    EMPTY_MERGED_CHUNKS;
+                  const isRendered = renderedFilePaths.has(file.path);
+                  return (
+                    <div
+                      key={file.path}
+                      id={getFileElementId(file.path)}
+                      data-file-path={file.path}
+                      data-rendered={isRendered ? 'true' : 'false'}
+                      ref={(node) => registerLazyFileContainer(file.path, node)}
+                      onMouseEnter={() => {
+                        hoveredFileIndexRef.current = fileIndex;
+                      }}
+                      onMouseLeave={() => {
+                        if (hoveredFileIndexRef.current === fileIndex) {
+                          hoveredFileIndexRef.current = null;
                         }
-                        onCommentTriggerHandled={handleCommentTriggerHandled}
-                        mergedChunks={mergedChunks}
-                        expandLines={expandLines}
-                        expandAllBetweenChunks={expandAllBetweenChunks}
-                        prefetchFileContent={prefetchFileContent}
-                        isExpandLoading={isExpandLoading}
-                        diffVersion={diffDataVersion}
-                      />
-                    ) : (
-                      <div className="overflow-hidden rounded-lg border border-github-border bg-github-bg-secondary px-2 py-2">
-                        <div className="flex items-center justify-between gap-3">
-                          <div className="min-w-0">
-                            <div className="text-xs uppercase tracking-wide text-github-text-muted">
-                              Deferred Rendering
+                      }}
+                    >
+                      {isRendered ? (
+                        <DiffViewer
+                          file={file}
+                          threads={fileThreads}
+                          showAuthorBadges={showAuthorBadges}
+                          diffMode={diffMode}
+                          reviewedFiles={viewedFiles}
+                          isChangedSinceViewed={changedSinceViewedFiles.has(file.path)}
+                          onToggleReviewed={handleViewedButtonToggle}
+                          collapsedFiles={collapsedFiles}
+                          onToggleCollapsed={toggleFileCollapsed}
+                          onToggleAllCollapsed={toggleAllFilesCollapsed}
+                          onAddComment={handleAddComment}
+                          onGenerateThreadPrompt={handleGenerateThreadPrompt}
+                          onRemoveThread={removeThread}
+                          onReplyToThread={handleReplyToThread}
+                          onRemoveMessage={removeMessage}
+                          onUpdateMessage={updateMessage}
+                          onSetThreadKind={setThreadKind}
+                          onOpenInEditor={canOpenInEditor ? handleOpenInEditor : undefined}
+                          baseCommitish={diffData.baseCommitish}
+                          targetCommitish={diffData.targetCommitish}
+                          cursor={cursor?.fileIndex === fileIndex ? cursor : null}
+                          isFocused={cursor?.fileIndex === fileIndex}
+                          fileIndex={fileIndex}
+                          onLineClick={handleLineClick}
+                          commentTrigger={
+                            commentTrigger?.fileIndex === fileIndex ? commentTrigger : null
+                          }
+                          onCommentTriggerHandled={handleCommentTriggerHandled}
+                          mergedChunks={mergedChunks}
+                          expandLines={expandLines}
+                          expandAllBetweenChunks={expandAllBetweenChunks}
+                          prefetchFileContent={prefetchFileContent}
+                          isExpandLoading={isExpandLoading}
+                          diffVersion={diffDataVersion}
+                        />
+                      ) : (
+                        <div className="overflow-hidden rounded-lg border border-github-border bg-github-bg-secondary px-2 py-2">
+                          <div className="flex items-center justify-between gap-3">
+                            <div className="min-w-0">
+                              <div className="text-xs uppercase tracking-wide text-github-text-muted">
+                                Deferred Rendering
+                              </div>
+                              <div className="text-sm font-mono text-github-text-primary truncate">
+                                {file.path}
+                              </div>
                             </div>
-                            <div className="text-sm font-mono text-github-text-primary truncate">
-                              {file.path}
-                            </div>
+                            <button
+                              type="button"
+                              onClick={() => ensureFileRendered(file.path)}
+                              className="px-3 py-1.5 text-xs rounded border border-github-border text-github-text-secondary hover:text-github-text-primary hover:bg-github-bg-tertiary"
+                            >
+                              Load now
+                            </button>
                           </div>
-                          <button
-                            type="button"
-                            onClick={() => ensureFileRendered(file.path)}
-                            className="px-3 py-1.5 text-xs rounded border border-github-border text-github-text-secondary hover:text-github-text-primary hover:bg-github-bg-tertiary"
-                          >
-                            Load now
-                          </button>
                         </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </main>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </main>
+            <DiffMinimap containerRef={diffScrollContainerRef} threads={normalizedThreads} />
+          </div>
         </div>
 
         {isSettingsOpen && (
